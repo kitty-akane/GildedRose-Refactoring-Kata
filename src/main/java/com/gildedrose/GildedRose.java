@@ -16,36 +16,48 @@ class GildedRose {
 
     public void updateQuality() {
         for (Item item : items) {
-            if (!item.name.equals(AGED_BRIE) && !item.name.equals(BACKSTAGE_PASSES)) {
-                if (!item.name.equals(SULFURAS)) {
-                    decreaseQuality(item);
-                }
-            } else {
-                increaseQuality(item);
-
-                if (item.name.equals(BACKSTAGE_PASSES)) {
-                    if (item.sellIn < 11) {
-                        increaseQuality(item);
-                    }
-                    if (item.sellIn < 6) {
-                        increaseQuality(item);
-                    }
-                }
+            switch (item.name) {
+                case SULFURAS:
+                    break;
+                case AGED_BRIE:
+                    updateAgedBrie(item);
+                    break;
+                case BACKSTAGE_PASSES:
+                    updateBackstagePasses(item);
+                    break;
+                default:
+                    updateNormalItem(item);
             }
+        }
+    }
 
-            if (!item.name.equals(SULFURAS)) {
-                item.sellIn = item.sellIn - 1;
-            }
+    private void updateNormalItem(Item item) {
+        decreaseQuality(item);
+        item.sellIn = item.sellIn - 1;
+        if (item.sellIn < 0) {
+            decreaseQuality(item);
+        }
+    }
 
-            if (item.sellIn < 0) {
-                if (item.name.equals(AGED_BRIE)) {
-                    increaseQuality(item);
-                } else if (item.name.equals(BACKSTAGE_PASSES)) {
-                    item.quality = MIN_QUALITY;
-                } else if (!item.name.equals(SULFURAS)) {
-                    decreaseQuality(item);
-                }
-            }
+    private void updateAgedBrie(Item item) {
+        increaseQuality(item);
+        item.sellIn = item.sellIn - 1;
+        if (item.sellIn < 0) {
+            increaseQuality(item);
+        }
+    }
+
+    private void updateBackstagePasses(Item item) {
+        increaseQuality(item);
+        if (item.sellIn < 11) {
+            increaseQuality(item);
+        }
+        if (item.sellIn < 6) {
+            increaseQuality(item);
+        }
+        item.sellIn = item.sellIn - 1;
+        if (item.sellIn < 0) {
+            item.quality = MIN_QUALITY;
         }
     }
 
