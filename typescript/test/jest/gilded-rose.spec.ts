@@ -39,3 +39,19 @@ describe('Gilded Rose characterization', () => {
     expect(item.quality).toBe(expectedQuality);
   });
 });
+
+describe('Gilded Rose conjured items', () => {
+  const CONJURED = 'Conjured Mana Cake';
+
+  test.each([
+    ['conjured loses two quality per day', 3, 6, 2, 4],
+    ['conjured loses four quality after sell date', 0, 6, -1, 2],
+    ['conjured quality is never negative', 3, 1, 2, 0],
+    ['conjured at quality 0 stays at 0', 3, 0, 2, 0],
+    ['conjured after sell date stops at 0', 0, 3, -1, 0],
+  ])('%s', (_label, sellIn, quality, expectedSellIn, expectedQuality) => {
+    const item = afterOneDay(CONJURED, sellIn, quality);
+    expect(item.sellIn).toBe(expectedSellIn);
+    expect(item.quality).toBe(expectedQuality);
+  });
+});
